@@ -8,21 +8,24 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>Brandon Guevara Mayorga</h1>
-    <p class="role">Cybersecurity Consultant · OSCP · Greater Houston</p>
-    <p class="lead">I find security weaknesses in web, mobile and network systems, and I build AI agent software.</p>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="https://github.com/etrnalb">GitHub</a>
-      <a href="https://www.linkedin.com/in/brandon-mayorga-/">LinkedIn</a>
-    </nav>
+  <header class="hero">
+    <div class="wrap">
+      <ul class="badges">
+        <li class="solid">OSCP</li>
+        <li>Cybersecurity Consultant</li>
+        <li>Greater Houston</li>
+      </ul>
+      <h1>Brandon Guevara <span>Mayorga</span></h1>
+      <p class="lead">I find security weaknesses in web, mobile and network systems, and I build AI agent software.</p>
+      <p class="buttons">
+        <a class="btn primary" href="#projects">See my projects</a>
+        <a class="btn" href="https://github.com/etrnalb">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/brandon-mayorga-/">LinkedIn</a>
+      </p>
+    </div>
   </header>
 
-  <main>
+  <main class="wrap">
     <section id="about">
       <h2>About</h2>
       <p>I do penetration testing, cloud security and OSINT investigations. My work has included external risk assessments, data leak detection and security posture reviews for energy, manufacturing and finance.</p>
@@ -31,16 +34,26 @@
 
     <section id="experience">
       <h2>Experience</h2>
-      <h3>Cybersecurity Consultant</h3>
-      <p class="tags">Remote · Nov 2025 to present</p>
-      <p>Internal, external and web application penetration tests for clients.</p>
-      <h3>AI Software Engineering Consultant, Alignerr</h3>
-      <p class="tags">Jul 2025 to present</p>
-      <p>Data labeling and annotation for AI model training.</p>
-      <h3>Penetration Tester</h3>
-      <p class="tags">Houston · Sep 2023 to Jan 2025</p>
-      <h3>President, UHD Cybersecurity Club</h3>
-      <p class="tags">Sep 2023 to May 2025</p>
+      <ol class="timeline">
+        <li>
+          <h3>Cybersecurity Consultant</h3>
+          <p class="tags">Remote · Nov 2025 to present</p>
+          <p>Internal, external and web application penetration tests for clients.</p>
+        </li>
+        <li>
+          <h3>AI Software Engineering Consultant, Alignerr</h3>
+          <p class="tags">Jul 2025 to present</p>
+          <p>Data labeling and annotation for AI model training.</p>
+        </li>
+        <li>
+          <h3>Penetration Tester</h3>
+          <p class="tags">Houston · Sep 2023 to Jan 2025</p>
+        </li>
+        <li>
+          <h3>President, UHD Cybersecurity Club</h3>
+          <p class="tags">Sep 2023 to May 2025</p>
+        </li>
+      </ol>
     </section>
 
     <section id="education">
@@ -58,10 +71,18 @@
       <article>
         <h3>Backtest Lab</h3>
         <p>A team of eight Claude Code agents that proposes trading ideas, codes them, tests them and tries to break them.</p>
+        <div class="stats">
+          <p><b>8</b>agents</p>
+          <p><b>109</b>ideas tried</p>
+          <p><b>102</b>rejected</p>
+        </div>
+        <ol class="flow" aria-label="Main pipeline">
+          <li>Idea</li><li>Code</li><li>Review</li><li>Backtest</li><li>Analysis</li><li>Skeptic</li>
+        </ol>
         <ul>
           <li>Pass criteria are written before any code, to stop results being fitted after the fact.</li>
           <li>A separate review agent checks each strategy for known bugs such as look-ahead.</li>
-          <li>As of December 2026: 109 ideas tried, 102 rejected. The 2 survivors are older futures-based tests.</li>
+          <li>Figures as of December 2026. The 2 surviving ideas are older futures-based tests.</li>
         </ul>
         <p class="tags">Python · Claude Code · multi-agent</p>
         <p><a href="https://github.com/etrnalb/backtest-lab">View the code</a></p>
@@ -69,6 +90,9 @@
 
       <article>
         <h3>Web app pentest agent <span class="status">In progress</span></h3>
+        <ol class="flow" aria-label="Planned workflow">
+          <li>Recon</li><li>Scan</li><li>Diff</li><li>Manual testing</li>
+        </ol>
         <p>An AI agent being built to automate the repetitive parts of authorized web application pentests, leaving more time for manual testing.</p>
         <ul>
           <li>Will automate most of the process, including reconnaissance and scanning.</li>
@@ -81,16 +105,16 @@
 
     <section id="skills">
       <h2>Skills</h2>
-      <dl>
-        <dt>Security</dt><dd>Web, mobile, network and physical security, penetration testing, cloud security, OSINT</dd>
-        <dt>Languages</dt><dd>Python, JavaScript, Shell</dd>
-        <dt>AI</dt><dd>Claude Code, multi-agent workflows</dd>
-        <dt>Tools</dt><dd>Linux, Git, GitHub</dd>
-      </dl>
+      <div class="skills">
+        <div><h3>Security</h3><ul class="chips"><li>Web security</li><li>Mobile security</li><li>Network security</li><li>Physical security</li><li>Penetration testing</li><li>Cloud security</li><li>OSINT</li></ul></div>
+        <div><h3>Languages</h3><ul class="chips"><li>Python</li><li>JavaScript</li><li>Shell</li></ul></div>
+        <div><h3>AI</h3><ul class="chips"><li>Claude Code</li><li>multi-agent workflows</li></ul></div>
+        <div><h3>Tools</h3><ul class="chips"><li>Linux</li><li>Git</li><li>GitHub</li></ul></div>
+      </div>
     </section>
   </main>
 
-  <footer>
+  <footer class="wrap">
     <a href="https://github.com/etrnalb">github.com/etrnalb</a> · <a href="https://www.linkedin.com/in/brandon-mayorga-/">LinkedIn</a>
   </footer>
 </body>
