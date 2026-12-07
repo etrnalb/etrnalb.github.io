@@ -3,119 +3,95 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
   <title>Brandon Guevara Mayorga · Cybersecurity and AI software</title>
-  <meta name="description" content="Projects in cybersecurity, software and AI agents.">
+  <meta name="description" content="Cybersecurity consultant (OSCP) who also builds AI agent software.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="hero">
-    <div class="wrap">
-      <ul class="badges">
-        <li class="solid">OSCP</li>
-        <li>Cybersecurity Consultant</li>
-        <li>Greater Houston</li>
-      </ul>
-      <h1>Brandon Guevara <span>Mayorga</span></h1>
+  <nav>
+    <a class="logo" href="#top">BGM</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a class="cta" href="https://www.linkedin.com/in/brandon-mayorga-/">Contact</a>
+  </nav>
+
+  <main id="top">
+    <header>
+      <p class="pill"><i></i>Cybersecurity Consultant · Greater Houston</p>
+      <h1>Brandon Guevara Mayorga</h1>
       <p class="lead">I find security weaknesses in web, mobile and network systems, and I build AI agent software.</p>
       <p class="buttons">
-        <a class="btn primary" href="#projects">See my projects</a>
+        <a class="btn primary" href="#projects">View projects</a>
         <a class="btn" href="https://github.com/etrnalb">GitHub</a>
-        <a class="btn" href="https://www.linkedin.com/in/brandon-mayorga-/">LinkedIn</a>
       </p>
+    </header>
+
+    <div class="grid">
+      <section class="card wide">
+        <h2>About</h2>
+        <p class="big">Penetration testing, cloud security and OSINT investigations.</p>
+        <p class="muted">My work has included external risk assessments, data leak detection and security posture reviews for energy, manufacturing and finance. I also help train and evaluate AI models on technical, security and coding tasks.</p>
+      </section>
+      <section class="card accent">
+        <h2>Certification</h2>
+        <p class="huge">OSCP</p>
+        <p>OffSec Certified Professional</p>
+      </section>
     </div>
-  </header>
 
-  <main class="wrap">
-    <section id="about">
-      <h2>About</h2>
-      <p>I do penetration testing, cloud security and OSINT investigations. My work has included external risk assessments, data leak detection and security posture reviews for energy, manufacturing and finance.</p>
-      <p>I also help train and evaluate AI models on technical, security and coding tasks.</p>
-    </section>
-
-    <section id="experience">
-      <h2>Experience</h2>
-      <ol class="timeline">
-        <li>
-          <h3>Cybersecurity Consultant</h3>
-          <p class="tags">Remote · Nov 2025 to present</p>
-          <p>Internal, external and web application penetration tests for clients.</p>
-        </li>
-        <li>
-          <h3>AI Software Engineering Consultant, Alignerr</h3>
-          <p class="tags">Jul 2025 to present</p>
-          <p>Data labeling and annotation for AI model training.</p>
-        </li>
-        <li>
-          <h3>Penetration Tester</h3>
-          <p class="tags">Houston · Sep 2023 to Jan 2025</p>
-        </li>
-        <li>
-          <h3>President, UHD Cybersecurity Club</h3>
-          <p class="tags">Sep 2023 to May 2025</p>
-        </li>
-      </ol>
-    </section>
-
-    <section id="education">
-      <h2>Certification and education</h2>
-      <ul>
-        <li><strong>OffSec Certified Professional (OSCP)</strong></li>
-        <li>BASc, Computer Science, University of Houston-Downtown, 2025</li>
-        <li>AS, Computer Science, San Jacinto College, 2023</li>
-      </ul>
-    </section>
-
-    <section id="projects">
-      <h2>Projects</h2>
-
-      <article>
+    <h2 class="title" id="projects">Projects</h2>
+    <div class="grid halves">
+      <article class="card">
         <h3>Backtest Lab</h3>
-        <p>A team of eight Claude Code agents that proposes trading ideas, codes them, tests them and tries to break them.</p>
+        <p class="muted">A team of eight Claude Code agents that proposes trading ideas, codes them, tests them and tries to break them. Pass criteria are written before any code, and a separate agent reviews each strategy for bugs.</p>
         <div class="stats">
           <p><b>8</b>agents</p>
           <p><b>109</b>ideas tried</p>
           <p><b>102</b>rejected</p>
         </div>
-        <ol class="flow" aria-label="Main pipeline">
-          <li>Idea</li><li>Code</li><li>Review</li><li>Backtest</li><li>Analysis</li><li>Skeptic</li>
-        </ol>
-        <ul>
-          <li>Pass criteria are written before any code, to stop results being fitted after the fact.</li>
-          <li>A separate review agent checks each strategy for known bugs such as look-ahead.</li>
-          <li>Figures as of December 2026. The 2 surviving ideas are older futures-based tests.</li>
-        </ul>
-        <p class="tags">Python · Claude Code · multi-agent</p>
-        <p><a href="https://github.com/etrnalb/backtest-lab">View the code</a></p>
+        <p class="note">As of December 2026. The 2 surviving ideas are older futures-based tests.</p>
+        <p class="foot"><span>Python · Claude Code</span><a href="https://github.com/etrnalb/backtest-lab">View code ↗</a></p>
       </article>
-
-      <article>
-        <h3>Web app pentest agent <span class="status">In progress</span></h3>
-        <ol class="flow" aria-label="Planned workflow">
-          <li>Recon</li><li>Scan</li><li>Diff</li><li>Manual testing</li>
+      <article class="card">
+        <h3>Web app pentest agent</h3>
+        <p class="muted">An AI agent being built to automate the repetitive parts of authorized web application pentests.</p>
+        <ol class="steps">
+          <li><b>Recon and scanning</b>Will be mostly automated.</li>
+          <li><b>Change detection</b>Will compare the site with the last test, to streamline retests when nothing has changed.</li>
+          <li><b>Manual testing</b>Logic flaws and multi-step actions stay hands-on.</li>
         </ol>
-        <p>An AI agent being built to automate the repetitive parts of authorized web application pentests, leaving more time for manual testing.</p>
-        <ul>
-          <li>Will automate most of the process, including reconnaissance and scanning.</li>
-          <li>Will compare the site with the last test to see what changed, to streamline retests when nothing has.</li>
-          <li>Logic flaws and multi-step actions will still be checked by hand.</li>
-        </ul>
-        <p class="tags">Cybersecurity · AI agents</p>
+        <p class="foot"><span>Cybersecurity · AI agents</span><span class="status">In progress</span></p>
       </article>
-    </section>
+    </div>
 
-    <section id="skills">
-      <h2>Skills</h2>
-      <div class="skills">
-        <div><h3>Security</h3><ul class="chips"><li>Web security</li><li>Mobile security</li><li>Network security</li><li>Physical security</li><li>Penetration testing</li><li>Cloud security</li><li>OSINT</li></ul></div>
-        <div><h3>Languages</h3><ul class="chips"><li>Python</li><li>JavaScript</li><li>Shell</li></ul></div>
-        <div><h3>AI</h3><ul class="chips"><li>Claude Code</li><li>multi-agent workflows</li></ul></div>
-        <div><h3>Tools</h3><ul class="chips"><li>Linux</li><li>Git</li><li>GitHub</li></ul></div>
-      </div>
-    </section>
+    <h2 class="title" id="experience">Experience</h2>
+    <div class="card rows">
+      <div><time>Nov 2025 – now</time><p><b>Cybersecurity Consultant</b>Internal, external and web application penetration tests for clients. Remote.</p></div>
+      <div><time>Jul 2025 – now</time><p><b>AI Software Engineering Consultant · Alignerr</b>Data labeling and annotation for AI model training.</p></div>
+      <div><time>Sep 2023 – Jan 2025</time><p><b>Penetration Tester</b>Houston.</p></div>
+      <div><time>Sep 2023 – May 2025</time><p><b>President · UHD Cybersecurity Club</b></p></div>
+      <div><time>May 2025</time><p><b>BASc, Computer Science</b>University of Houston-Downtown.</p></div>
+      <div><time>Aug 2023</time><p><b>AS, Computer Science</b>San Jacinto College.</p></div>
+    </div>
+
+    <h2 class="title" id="skills">Skills</h2>
+    <div class="grid halves">
+      <section class="card">
+        <h2>Security</h2>
+        <ul class="chips"><li>Penetration testing</li><li>Web</li><li>Mobile</li><li>Network</li><li>Physical</li><li>Cloud security</li><li>OSINT</li></ul>
+      </section>
+      <section class="card">
+        <h2>Software and AI</h2>
+        <ul class="chips"><li>Python</li><li>JavaScript</li><li>Shell</li><li>Claude Code</li><li>Multi-agent workflows</li><li>Linux</li><li>Git</li></ul>
+      </section>
+    </div>
   </main>
 
-  <footer class="wrap">
-    <a href="https://github.com/etrnalb">github.com/etrnalb</a> · <a href="https://www.linkedin.com/in/brandon-mayorga-/">LinkedIn</a>
+  <footer>
+    <a href="https://github.com/etrnalb">GitHub</a>
+    <a href="https://www.linkedin.com/in/brandon-mayorga-/">LinkedIn</a>
   </footer>
 </body>
 </html>
