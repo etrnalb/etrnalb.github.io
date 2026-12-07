@@ -92,3 +92,5 @@ footer { display:flex; flex-wrap:wrap; gap:1.5rem; justify-content:center; paddi
 @keyframes blink { 50% { opacity:0; } }
 .full { grid-column:1 / -1; }
 .gap { margin-top:.9rem; }
+.avatar { display:block; width:132px; height:132px; margin:0 auto 1.5rem; border-radius:50%; border:2px solid var(--accent); box-shadow:0 0 40px #a3e63540; }
+@media (min-width:64rem) { .avatar { margin-inline:0; } }
