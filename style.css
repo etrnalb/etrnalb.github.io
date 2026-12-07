@@ -60,7 +60,7 @@ article h3 { margin:0; font-size:1.35rem; letter-spacing:-0.02em; }
 
 .chips { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:.5rem; }
 .chips li { border:1px solid var(--line); border-radius:99px; padding:.25rem .85rem; font-size:.9rem; background:#ffffff08; }
-footer { display:flex; gap:1.5rem; justify-content:center; padding-block:4rem 3rem; color:var(--muted); font-size:.9rem; }
+footer { display:flex; flex-wrap:wrap; gap:1.5rem; justify-content:center; padding-block:4rem 3rem; color:var(--muted); font-size:.9rem; }
 
 @media (max-width:42rem) {
   .grid, .halves { grid-template-columns:1fr; }
