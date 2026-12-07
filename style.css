@@ -91,3 +91,4 @@ footer { display:flex; flex-wrap:wrap; gap:1.5rem; justify-content:center; paddi
 }
 @keyframes blink { 50% { opacity:0; } }
 .full { grid-column:1 / -1; }
+.gap { margin-top:.9rem; }
