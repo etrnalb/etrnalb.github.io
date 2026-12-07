@@ -36,7 +36,7 @@
         <p><em>$</em> cat focus.txt</p>
         <p>web / mobile / network pentesting<br>cloud security<br>OSINT</p>
         <p><em>$</em> ls projects/</p>
-        <p>backtest-lab&nbsp;&nbsp; serverless-api<br>report-gen&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; pentest-agent (in progress)</p>
+        <p>backtest-lab&nbsp;&nbsp; serverless-api<br>whitebox-scan&nbsp; report-gen<br>pentest-agent (in progress)</p>
         <p><em>$</em> <span class="cursor"></span></p>
       </div>
     </header>
@@ -80,6 +80,16 @@
         <p class="foot"><span>AWS · Python · Cloud security</span><a href="https://github.com/etrnalb/serverless-emss">View code ↗</a></p>
       </article>
       <article class="card">
+        <h3>White-box source code scanner</h3>
+        <p class="muted">Scans a codebase for hardcoded secrets, injection patterns, weak crypto and vulnerable dependencies (via OSV.dev), plus secrets still sitting in git history. Writes findings straight into the report generator's format.</p>
+        <p class="foot"><span>Python · Static analysis</span><a href="https://github.com/etrnalb/whitebox-scan">View code ↗</a></p>
+      </article>
+      <article class="card">
+        <h3>Pentest report generator</h3>
+        <p class="muted">Turns a findings file into a client-ready penetration test report, with a cover page, a table of contents and CVE/CWE references, then into a retest report once fixes are checked.</p>
+        <p class="foot"><span>Python · Reporting</span><a href="https://github.com/etrnalb/pentest-report-generator">View code ↗</a></p>
+      </article>
+      <article class="card full">
         <h3>Web app pentest agent</h3>
         <p class="muted">An AI agent being built to automate the repetitive parts of authorized web application pentests.</p>
         <ol class="steps">
@@ -88,11 +98,6 @@
           <li><b>Manual testing</b>Logic flaws and multi-step actions stay hands-on.</li>
         </ol>
         <p class="foot"><span>Cybersecurity · AI agents</span><span class="status">In progress</span></p>
-      </article>
-      <article class="card">
-        <h3>Pentest report generator</h3>
-        <p class="muted">Turns a findings file into a client-ready penetration test report, with a cover page, a table of contents and CVE/CWE references, then into a retest report once fixes are checked.</p>
-        <p class="foot"><span>Python · Reporting</span><a href="https://github.com/etrnalb/pentest-report-generator">View code ↗</a></p>
       </article>
     </div>
 
