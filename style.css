@@ -90,3 +90,4 @@ footer { display:flex; flex-wrap:wrap; gap:1.5rem; justify-content:center; paddi
   .rows div { grid-template-columns:16rem 1fr; }
 }
 @keyframes blink { 50% { opacity:0; } }
+.full { grid-column:1 / -1; }
