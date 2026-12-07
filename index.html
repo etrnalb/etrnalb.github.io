@@ -70,7 +70,13 @@
       </article>
       <article class="card">
         <h3>Secure serverless event API</h3>
-        <p class="muted">An AWS SAM template for an authenticated API with a web frontend. Only an administrator can create users, API calls need a Cognito login token, and the frontend sits in a private S3 bucket behind CloudFront and a web application firewall. The event processing itself is a placeholder.</p>
+        <p class="muted">An AWS SAM template for an authenticated API with a web frontend.</p>
+        <ol class="steps">
+          <li><b>Admin-only accounts</b>No public sign-up.</li>
+          <li><b>Token-protected API</b>Calls need a Cognito login token.</li>
+          <li><b>Private frontend storage</b>S3 behind CloudFront and a web application firewall.</li>
+        </ol>
+        <p class="note">The event processing itself is a placeholder.</p>
         <p class="foot"><span>AWS · Python · Cloud security</span><a href="https://github.com/etrnalb/serverless-emss">View code ↗</a></p>
       </article>
       <article class="card full">
