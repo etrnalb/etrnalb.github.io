@@ -36,7 +36,7 @@
         <p><em>$</em> cat focus.txt</p>
         <p>web / mobile / network pentesting<br>cloud security<br>OSINT</p>
         <p><em>$</em> ls projects/</p>
-        <p>backtest-lab&nbsp;&nbsp; serverless-api<br>whitebox-scan&nbsp; report-gen<br>pentest-agent&nbsp;&nbsp; threat-intel (both in progress)</p>
+        <p>backtest-lab&nbsp;&nbsp; serverless-api<br>whitebox-scan&nbsp; report-gen<br>pentest-agent&nbsp;&nbsp; threat-intel (in progress)</p>
         <p><em>$</em> <span class="cursor"></span></p>
       </div>
     </header>
@@ -46,7 +46,7 @@
         <h2>About</h2>
         <p class="big">Offensive security, backed by AI engineering.</p>
         <p class="muted">I’m an OSCP-certified penetration tester who has tested networks, web apps, iOS and Android apps, and cloud environments. In that work I handled over 20 clients, in fields including real estate, automotive, oil and gas, and banking, through to remediation and retesting.</p>
-        <p class="muted gap">I also build things: custom MCP servers, multi-agent systems, secure AWS templates, and tools for pentest reporting and source code review. Currently I'm building an agent to automate web app pentests and an MCP server for ransomware threat intel.</p>
+        <p class="muted gap">I also build things: custom MCP servers, multi-agent systems, secure AWS templates, and tools for pentest reporting and source code review. I built an agent that tracks how a web app's attack surface changes between pentests, and I'm currently building an MCP server for ransomware threat intel.</p>
       </section>
       <section class="card accent">
         <h2>Certification</h2>
@@ -90,14 +90,14 @@
         <p class="foot"><span>Python · Reporting</span><a href="https://github.com/etrnalb/pentest-report-generator">View code ↗</a></p>
       </article>
       <article class="card">
-        <h3>Web app pentest agent</h3>
-        <p class="muted">An AI agent being built to automate the repetitive parts of authorized web application pentests.</p>
+        <h3>Pentest agent</h3>
+        <p class="muted">Tracks what changed in a web app's attack surface since the last test, so retests start with what's new. An AI step ranks the changes; code enforces scope, and a human decides what gets sent.</p>
         <ol class="steps">
-          <li><b>Recon and scanning</b>Will be mostly automated.</li>
-          <li><b>Change detection</b>Will compare the site with the last test, to streamline retests when nothing has changed.</li>
-          <li><b>Manual testing</b>Logic flaws and multi-step actions stay hands-on.</li>
+          <li><b>Change detection</b>Crawls in-scope pages, scripts and API schemas, and filters out deploy noise before comparing.</li>
+          <li><b>Guardrails in code</b>Scope checks, redaction before the AI sees anything, and no state-changing links while logged in.</li>
+          <li><b>Hands off to your tools</b>Stages Burp Repeater tabs and exports new endpoints for Nuclei, sqlmap or ffuf.</li>
         </ol>
-        <p class="foot"><span>Cybersecurity · AI agents</span><span class="status">In progress</span></p>
+        <p class="foot"><span>Python · AI agents · Burp Suite</span><a href="https://github.com/etrnalb/pentest-agent">View code ↗</a></p>
       </article>
       <article class="card">
         <h3>Threat-intel MCP server</h3>
