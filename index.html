@@ -36,7 +36,7 @@
         <p><em>$</em> cat focus.txt</p>
         <p>web / mobile / network pentesting<br>cloud security<br>OSINT<br>data analysis</p>
         <p><em>$</em> ls projects/</p>
-        <p>pentest-agent&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;threat-intel<br>ransomware-stats&nbsp;&nbsp;houston-crime<br>whitebox-scan&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;report-gen<br>backtest-lab&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;blackjack-sim<br>nfl-qb-study&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;serverless-api</p>
+        <p>pentest-agent&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;threat-intel<br>ransomware-stats&nbsp;&nbsp;houston-crime<br>whitebox-scan&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;report-gen<br>backtest-lab&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;blackjack-sim<br>nfl-qb-study&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;aws-devbox</p>
         <p><em>$</em> <span class="cursor"></span></p>
       </div>
     </header>
@@ -46,7 +46,7 @@
         <h2>About</h2>
         <p class="big">Offensive security, backed by AI engineering and data science.</p>
         <p class="muted">I’m an OSCP-certified penetration tester who has tested networks, web apps, iOS and Android apps, and cloud environments. In that work I handled over 20 clients, in fields including real estate, automotive, oil and gas, and banking, through to remediation and retesting.</p>
-        <p class="muted gap">I also build AI agents and MCP servers: one that tracks how a web app's attack surface changes between pentests, and others that answer ransomware threat-intel and Houston crime questions in plain English. Plus secure AWS templates and tools for pentest reporting and source code review.</p>
+        <p class="muted gap">I also build AI agents and MCP servers: one that tracks how a web app's attack surface changes between pentests, and others that answer ransomware threat-intel and Houston crime questions in plain English. Plus a hardened AWS dev machine and tools for pentest reporting and source code review.</p>
         <p class="muted gap">And I answer questions with data: what 35,000 ransomware leak-site posts say about takedowns and which vulnerabilities to patch first, where and when crime happens across Houston and its suburbs, and whether card counting really pays. I write the questions and rules down before looking at the data, and say where the data falls short.</p>
       </section>
       <section class="card accent">
@@ -140,14 +140,14 @@
         <p class="foot"><span>Python · Data science</span><span><a href="nfl-qb-study/">View results →</a>&nbsp;&nbsp;&nbsp;<a href="https://github.com/etrnalb/nfl-qb-study">View code ↗</a></span></p>
       </article>
       <article class="card">
-        <h3>Secure serverless event API</h3>
-        <p class="muted">A starter AWS SAM template for an authenticated API with a web frontend. Bring your own event logic.</p>
+        <h3>AWS devbox</h3>
+        <p class="muted">A Terraform template for a personal development machine with no inbound ports.</p>
         <ol class="steps">
-          <li><b>Admin-only accounts</b>No public sign-up.</li>
-          <li><b>Token-protected API</b>Calls need a Cognito login token.</li>
-          <li><b>Private frontend storage</b>S3 behind CloudFront and a web application firewall.</li>
+          <li><b>No SSH</b>Access goes through AWS Session Manager and IAM.</li>
+          <li><b>Hardened defaults</b>Encrypted disk, IMDSv2 only and a minimal instance role.</li>
+          <li><b>Cost control</b>Estimate before deploying, and stop when idle.</li>
         </ol>
-        <p class="foot"><span>AWS · Python · Cloud security</span><a href="https://github.com/etrnalb/serverless-emss">View code ↗</a></p>
+        <p class="foot"><span>Terraform · AWS · Cloud security</span><a href="https://github.com/etrnalb/aws-devbox">View code ↗</a></p>
       </article>
     </div>
 
