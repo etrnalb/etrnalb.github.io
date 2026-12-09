@@ -112,6 +112,22 @@ code{font-size:.85em}
 </div>
 <p class="muted" id="n-when"></p>
 
+<h2>10. Where does the activity go after a takedown?</h2>
+<p class="muted">Follows up question 4. Added after the first results were published; the method was written down before running it.</p>
+<div class="answer" id="a-succ"></div>
+<div class="scroll"><table id="t-succ"></table></div>
+<p class="muted" id="n-succ"></p>
+
+<h2>11. How much of ransomware comes in bursts?</h2>
+<p class="muted">Follows up question 1. Added the same way as question 10.</p>
+<div class="answer" id="a-burst"></div>
+<div class="card"><div class="legend"><span><i class="dot" style="background:var(--s1)"></i>Posted on ordinary days</span><span><i class="dot" style="background:var(--s2)"></i>Posted in bursts (25 or more by one group in a day)</span></div><div class="plot" id="c-burst"></div></div>
+<div class="two" style="align-items:start">
+  <div class="card"><h3>Share of posts in bursts</h3><div class="scroll"><table id="t-burst-year"></table></div></div>
+  <div class="card"><h3>Largest bursts</h3><div class="scroll"><table id="t-burst-big"></table></div></div>
+</div>
+<p class="muted" id="n-burst"></p>
+
 <h2>Method and limits</h2>
 <ul class="muted" id="limits"></ul>
 <p class="muted">Data: <a href="https://www.ransomware.live">Ransomware.live</a>, used under its non-commercial terms. Only aggregate numbers are shown; the raw data is not republished.</p>
@@ -216,6 +232,23 @@ function takedown(el, t) {
   el.innerHTML = s + "</svg>"; wire(el);
 }
 
+// stacked monthly bars: ordinary (blue) + burst (orange)
+function stacked(id, rows) {
+  const el = document.getElementById(id), W = Math.max(260, el.clientWidth), H = 240, m = {l: 40, r: 8, t: 10, b: 22};
+  const top = niceTop(Math.max(...rows.map(r => r.a + r.b))), step = niceStep(top), bw = (W - m.l - m.r) / rows.length;
+  const y = v => m.t + (1 - v / top) * (H - m.t - m.b);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Monthly posts, ordinary and in bursts">`;
+  for (let v = 0; v <= top + 1e-9; v += step) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end">${fmt(v)}</text>`;
+  rows.forEach((r, i) => {
+    const x = m.l + i * bw + .5, ha = y(0) - y(r.a), hb = y(0) - y(r.b);
+    s += `<rect x="${x}" y="${y(0) - ha}" width="${Math.max(1, bw - 1)}" height="${ha}" fill="var(--s1)"/>`;
+    if (r.b) s += `<rect x="${x}" y="${y(0) - ha - hb}" width="${Math.max(1, bw - 1)}" height="${Math.max(0, hb - 1)}" fill="var(--s2)"/>`;
+    if (r.label) s += `<text x="${x + bw / 2}" y="${H - 6}" text-anchor="middle">${esc(r.label)}</text>`;
+    s += `<rect x="${x}" y="${m.t}" width="${bw}" height="${H - m.t - m.b}" fill="transparent" data-tip="${esc(r.tip)}"/>`;
+  });
+  el.innerHTML = s + "</svg>"; wire(el);
+}
+
 function draw() {
   const g = R.growth, months = g.monthly, MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const marks = {}; R.takedowns.forEach((t, i) => marks[t.date.slice(0, 7)] = (marks[t.date.slice(0, 7)] ? marks[t.date.slice(0, 7)] + "," : "") + (i + 1));
@@ -280,6 +313,21 @@ function draw() {
   vbars("c-week", Wk.days.map(d => ({label: d.day.slice(0, 3), value: d.share_pct, tip: `${d.day}: ${d.share_pct}% (${fmt(d.n)})`})), {max: niceTop(Math.max(...Wk.days.map(d => d.share_pct))), ref: 100 / 7, refLabel: "even split", yfmt: v => v + "%", aria: "Attacks by day of week"});
   document.getElementById("t-hol").innerHTML = `<tr><th>Winter</th><th class="n">20 Dec–3 Jan</th><th class="n">Rest of year</th><th class="n">Ratio</th></tr>` +
     R.holidays.map(h => `<tr><td>${h.winter}</td><td class="n">${h.holiday_per_day}</td><td class="n">${h.rest_per_day}</td><td class="n">${h.ratio}</td></tr>`).join("");
+
+  // 10. successors
+  const nm = g => esc(GROUPNAME[g] || g);
+  document.getElementById("t-succ").innerHTML = `<tr><th>Takedown</th><th class="n">Posts the group lost</th><th>Biggest increase, all posts</th><th>Biggest increase, leaving out burst days</th></tr>` +
+    R.successors.map(t => { const a = t.top_gainers[0], b = t.steady_gainers[0];
+      return `<tr><td>${esc(t.group)}</td><td class="n">${t.target_lost}</td><td>${nm(a.group)} ${a.before} → ${a.after}${a.new ? " <span class=\"pill\">new</span>" : ""}${BURSTNOTE[a.group] ? `<br><span class="muted">${esc(BURSTNOTE[a.group])}</span>` : ""}</td><td>${nm(b.group)} ${b.before} → ${b.after}</td></tr>`; }).join("");
+
+  // 11. bursts
+  const B = R.bursts["25"], MONTHS = R.growth.monthly;
+  stacked("c-burst", MONTHS.map((r, i) => ({label: r.month.endsWith("-01") ? r.month.slice(0, 4) : "", a: r.victims - B.monthly_bursts[i], b: B.monthly_bursts[i],
+    tip: `${r.month}: ${fmt(r.victims)} posts, ${fmt(B.monthly_bursts[i])} in bursts`})));
+  document.getElementById("t-burst-year").innerHTML = `<tr><th>Year</th><th class="n">In bursts</th><th class="n">Per month</th><th class="n">Without bursts</th></tr>` +
+    B.by_year.map(y => `<tr><td>${y.year}${y.year === +R.data_end.slice(0, 4) ? "*" : ""}</td><td class="n">${y.burst_share_pct}%</td><td class="n">${fmt(y.per_month)}</td><td class="n">${fmt(y.per_month_without_bursts)}</td></tr>`).join("");
+  document.getElementById("t-burst-big").innerHTML = `<tr><th>Group</th><th>Date</th><th class="n">Posts</th><th>What it was</th></tr>` +
+    B.biggest.slice(0, 8).map(x => `<tr><td>${nm(x.group)}</td><td style="white-space:nowrap">${x.date}</td><td class="n">${x.posts}</td><td class="muted">${esc(BURSTLABEL[x.group + " " + x.date] || "Not identified")}</td></tr>`).join("");
 
   for (const [id, html] of Object.entries(TEXT)) { const e = document.getElementById(id); if (e) e.innerHTML = html; }
 }

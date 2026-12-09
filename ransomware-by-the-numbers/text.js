@@ -1,7 +1,7 @@
 // Page text. Numbers here are copied from results/results.json (data to 8 December 2026);
 // re-check them if the analysis is re-run.
 const TEXT = {
-  "intro": "I analysed 35,028 victim posts by 351 ransomware groups to answer nine questions about ransomware. The questions, methods and decision rules were written down before any analysis (<a href=\"https://github.com/etrnalb/ransomware-by-the-numbers/blob/main/PLAN.md\">PLAN.md</a>); where I changed something after seeing the data, the page says so.",
+  "intro": "I analysed 35,028 victim posts by 351 ransomware groups to answer eleven questions about ransomware. The questions, methods and decision rules were written down before any analysis (<a href=\"https://github.com/etrnalb/ransomware-by-the-numbers/blob/main/PLAN.md\">PLAN.md</a>); where I changed something after seeing the data, the page says so.",
   "tiles": `
     <div class="card"><b>3.9×</b>as many victims posted per month in 2026 as in 2022 (909 against 236)</div>
     <div class="card"><b>180</b>groups posted victims in 2026, up from 60 in 2022</div>
@@ -23,11 +23,30 @@ const TEXT = {
   "n-delay": "10,891 posts from 2023 on with an estimated attack date different from the post date; 33 dated after their post were dropped. Attack dates are estimates, often from the victim's own disclosure.",
   "a-when": "<b>On workdays, apparently.</b> Each weekday has 15–18% of attacks and each weekend day about 9%, and the late-December holidays see fewer attacks per day than the rest of the year (0.37 to 0.81 times as many), not more. That contradicts the common warning that attackers strike over holidays, but see the caveat.",
   "n-when": "Caveat: an attack date is often the day the victim noticed or announced the attack, which happens on workdays. So this may show when attacks are reported rather than when attackers break in. Same 10,891 records as question 8; the weekday differences are far too large to be chance (chi-square 650 with 6 degrees of freedom).",
+  "a-succ": "<b>To other groups, often newer ones, but this doesn't show one obvious heir.</b> The rule set in advance finds a successor after five of six takedowns, but it is a weak test: most targets had already faded, so there was little to replace (BlackSuit lost 4 posts, LockBit none). Leaving out one-day dumps, the biggest gainers were: LockBit after Hive (141 to 350 posts in 90 days), RansomHub after LockBit (1 to 65, and the biggest group of 2024), and newer names after 8Base and BlackSuit (Babuk2, Sinobi). The single biggest jump after the LockBit takedown wasn't new attacks at all: a group called Dispossessor reposted about 330 old victims to re-extort them.",
+  "n-succ": "Posts in the 90 days before and after each takedown. \"Leaving out burst days\" (days a group posts 25 or more victims) was added after seeing that the biggest gainers were often one-day dumps. This follows posts, not people: a group growing after a takedown is consistent with criminals moving to it, but doesn't prove it.",
+  "a-burst": "<b>No: growth is broad-based.</b> Bursts, days when one group posts 25 or more victims, make up 11–18% of posts each year and explain only 11% of the growth from 2022 to 2026. Without them, posts per month still rose from 211 to 811. The result holds at other thresholds: 27% of the growth at 10 posts a day, 3% at 50. 2023 had the most (18%), led by a single day in July when ALPHV posted 416 victims.",
+  "n-burst": "Bursts mix three things: mass-exploitation campaigns (one vulnerability, many victims named at once, like Clop's Cleo campaign), dumps of reposted old victims, and possibly backlogs loaded into the tracker in one go. Only bursts confirmed by public reporting are labelled.",
   "limits": `
     <li>Leak-site posts only. Victims who paid usually never appear, so all counts undercount ransomware, and changes in how often victims pay change the counts.</li>
-    <li>Groups sometimes post fake or recycled victims, and repost after a relaunch.</li>
+    <li>Groups sometimes post fake or recycled victims, and repost after a relaunch; for example, Dispossessor reposted about 330 old victims in 2024. Without victim names, reposts can't be removed, so counts include some double counting.</li>
+    <li>Ransomware.live also tracks some groups that aren't profit-driven ransomware, such as the hacktivist group Cyber Toufan.</li>
     <li>Ransomware.live's coverage grows over time; analysis of trends starts in 2022 for that reason.</li>
     <li>Group names change. A rebrand looks like one group ending and another starting.</li>
     <li>Six takedowns and 20 CVE profiles are small samples.</li>
     <li>Data to ${RESULTS.data_end}. Yearly figures for 2026 use complete months only, except where marked with *.</li>`,
+};
+
+// Display names, and notes on bursts confirmed by public reporting (see FINDINGS.md for sources).
+const GROUPNAME = {lockbit3: "LockBit", lockbit2: "LockBit 2.0", ransomhub: "RansomHub", dispossessor: "Dispossessor", toufan: "Cyber Toufan",
+  clop: "Clop", qilin: "Qilin", play: "Play", blackbasta: "Black Basta", hunters: "Hunters International", medusa: "Medusa", malas: "Malas",
+  sinobi: "Sinobi", akira: "Akira", babuk2: "Babuk2", werewolves: "Werewolves", stormous: "Stormous", raworld: "RA World", alphv: "ALPHV",
+  silentransomgroup: "Silent Ransom Group", "8base": "8Base"};
+const BURSTNOTE = {dispossessor: "mostly reposted old victims", toufan: "hacktivist group, not profit-driven ransomware"};
+const BURSTLABEL = {
+  "dispossessor 2024-04-19": "Reposted old LockBit and other victims",
+  "clop 2025-02-27": "Cleo file-transfer campaign",
+  "clop 2025-02-10": "Cleo file-transfer campaign",
+  "clop 2024-12-24": "Cleo file-transfer campaign",
+  "toufan 2023-12-19": "Hacktivist leaks of Israeli organizations",
 };
