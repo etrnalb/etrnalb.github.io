@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Ransomware by the numbers: 35,000 leak-site posts on growth, takedowns, exploited CVEs, stolen credentials and timing.">
+<title>Ransomware by the numbers</title>
+<style>
+:root{--bg:#09090b;--card:#121215;--ink:#fafafa;--muted:#a1a1aa;--line:#26262c;--accent:#a3e635;--s1:#3987e5;--s2:#d95926;--quiet:#52525b}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(60rem 30rem at 50% -8rem,#a3e63518,transparent 70%) no-repeat,var(--bg);color:var(--ink);font:1rem/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:920px;margin:0 auto;padding:40px 20px 80px}
+a{color:var(--accent);font-weight:600;text-decoration:none}
+h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1;letter-spacing:-.04em;margin:0 0 16px;text-wrap:balance}
+h2{font-size:1.5rem;letter-spacing:-.025em;margin:56px 0 8px}
+h3{font-size:1rem;margin:0 0 6px}
+p{margin:0 0 12px}
+ul{padding-left:20px}
+li{margin-bottom:8px}
+.muted{color:var(--muted);font-size:.9rem}
+.card{background:linear-gradient(#ffffff08,transparent),var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:20px 0}
+.tiles b{display:block;font-size:1.9rem;line-height:1.2;margin-bottom:4px}
+.answer{border-left:3px solid var(--accent);padding:2px 0 2px 14px;margin:12px 0 16px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:12px 0}
+.six{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:12px 0}
+.plot{position:relative}
+.tip{position:absolute;pointer-events:none;background:#000e;border:1px solid var(--line);border-radius:10px;padding:6px 9px;font-size:.8rem;line-height:1.4;white-space:nowrap;display:none;z-index:3;transform:translate(-50%,-100%)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:.85rem;color:var(--muted);margin:4px 0 8px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+svg{width:100%;height:auto;display:block;touch-action:pan-y}
+svg text{fill:var(--muted);font-size:11px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td a[href*=nvd]{white-space:nowrap}
+.pill{display:inline-block;font-size:.75rem;padding:1px 8px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.pill.yes{border-color:var(--accent);color:var(--accent)}
+code{font-size:.85em}
+</style>
+</head>
+<body>
+<main>
+<p><a href="../">← Brandon Guevara Mayorga</a></p>
+<h1>Ransomware by the numbers</h1>
+<p id="intro"></p>
+<div class="tiles" id="tiles"></div>
+<p class="muted">These are posts on ransomware groups' leak sites, collected by <a href="https://www.ransomware.live">Ransomware.live</a>: mostly victims who refused to pay. Victims who paid usually never appear, so this undercounts ransomware. No victim is named on this page.</p>
+
+<h2>1. Is ransomware growing?</h2>
+<div class="answer" id="a-growth"></div>
+<div class="card"><div class="legend"><span><i class="dot" style="background:var(--s1)"></i>Victims posted per month</span><span><i class="dot" style="background:var(--s2)"></i>Law-enforcement takedown</span></div><div class="plot" id="c-growth"></div></div>
+
+<h2>2. How concentrated is it?</h2>
+<div class="answer" id="a-conc"></div>
+<div class="two">
+  <div class="card"><h3>Groups posting victims</h3><div class="plot" id="c-groups"></div></div>
+  <div class="card"><h3>Share of victims posted by the top 5 groups</h3><div class="plot" id="c-top5"></div></div>
+</div>
+<div class="scroll"><table id="t-top5"></table></div>
+
+<h2>3. How long do groups last?</h2>
+<div class="answer" id="a-life"></div>
+<div class="card"><h3>Share of groups still posting, by days since their first post</h3><div class="plot" id="c-life"></div></div>
+<p class="muted" id="n-life"></p>
+
+<h2>4. Do takedowns reduce ransomware?</h2>
+<div class="answer" id="a-take"></div>
+<div class="legend"><span><i class="dot" style="background:var(--s2)"></i>The group taken down</span><span><i class="dot" style="background:var(--quiet)"></i>All other groups</span><span>Weekly posts, 13 weeks either side; the line marks the seizure.</span></div>
+<div class="six" id="c-take"></div>
+<div class="scroll"><table id="t-take"></table></div>
+<p class="muted" id="n-take"></p>
+
+<h2>5. Who gets hit?</h2>
+<div class="answer" id="a-who"></div>
+<div class="two">
+  <div class="card"><h3>By sector</h3><div class="plot" id="c-sector"></div></div>
+  <div class="card"><h3>By country</h3><div class="plot" id="c-country"></div></div>
+</div>
+<p class="muted" id="n-who"></p>
+
+<h2>6. Which vulnerabilities do they exploit?</h2>
+<div class="answer" id="a-cve"></div>
+<div class="card" style="margin:12px 0"><h3>Vendors, by independent groups exploiting their products</h3><div class="plot" id="c-vendor"></div></div>
+<div class="card" style="margin:12px 0"><h3>CVEs used by the most groups</h3><div class="scroll"><table id="t-cve"></table></div></div>
+<p class="muted" id="n-cve"></p>
+<details><summary class="muted" style="cursor:pointer">The planned ranking (by victims of the groups using each CVE)</summary><div class="scroll"><table id="t-cve-planned"></table></div></details>
+
+<h2>7. Do stolen credentials come before ransomware?</h2>
+<div class="answer" id="a-info"></div>
+<div class="two">
+  <div class="card"><h3>Victims whose employees' logins had been stolen by infostealer malware</h3><div class="plot" id="c-info"></div></div>
+  <div class="card"><h3>When was the most recent employee infection?</h3><div class="scroll"><table id="t-infogap"></table></div></div>
+</div>
+<p class="muted" id="n-info"></p>
+
+<h2>8. How long between the attack and the leak post?</h2>
+<div class="answer" id="a-delay"></div>
+<div class="two">
+  <div class="card"><h3>Days from attack to post</h3><div class="plot" id="c-delay"></div></div>
+  <div class="card"><h3>Median days, largest groups</h3><div class="plot" id="c-delaygroup"></div></div>
+</div>
+<p class="muted" id="n-delay"></p>
+
+<h2>9. When do attacks happen?</h2>
+<div class="answer" id="a-when"></div>
+<div class="two">
+  <div class="card"><h3>Share of attacks by day of the week</h3><div class="plot" id="c-week"></div></div>
+  <div class="card"><h3>Attacks per day: holiday weeks against the rest of the year</h3><div class="scroll"><table id="t-hol"></table></div></div>
+</div>
+<p class="muted" id="n-when"></p>
+
+<h2>Method and limits</h2>
+<ul class="muted" id="limits"></ul>
+<p class="muted">Data: <a href="https://www.ransomware.live">Ransomware.live</a>, used under its non-commercial terms. Only aggregate numbers are shown; the raw data is not republished.</p>
+<p><a href="https://github.com/etrnalb/ransomware-by-the-numbers">View code ↗</a></p>
+</main>
+<script src="data.js"></script>
+<script src="text.js"></script>
+<script>
+const R = RESULTS;
+const fmt = n => Math.round(n).toLocaleString("en-US");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+function niceStep(max, n = 4) { const raw = max / n || 1, p = 10 ** Math.floor(Math.log10(raw)); return [1, 2, 2.5, 5, 10].find(m => m * p >= raw) * p; }
+const niceTop = v => { const s = niceStep(v); return Math.ceil(v / s) * s; };
+
+// one tooltip per plot; hit targets are transparent rects with data-tip
+function wire(plot) {
+  const tip = document.createElement("div"); tip.className = "tip"; plot.appendChild(tip);
+  plot.querySelectorAll("[data-tip]").forEach(t => {
+    const show = () => {
+      const r = t.getBoundingClientRect(), p = plot.getBoundingClientRect();
+      tip.innerHTML = t.dataset.tip; tip.style.display = "block";
+      const x = Math.min(Math.max(r.left + r.width / 2 - p.left, tip.offsetWidth / 2), p.width - tip.offsetWidth / 2);
+      tip.style.left = x + "px"; tip.style.top = (Math.max(0, r.top - p.top) - 6) + "px";
+      t.parentNode.querySelectorAll(".hl").forEach(e => e.classList.remove("hl"));
+    };
+    t.addEventListener("pointerenter", show); t.addEventListener("pointerdown", show);
+    t.addEventListener("pointerleave", () => tip.style.display = "none");
+  });
+}
+
+// vertical bars. items: [{label, value, tip, color}]
+function vbars(id, items, o = {}) {
+  const el = document.getElementById(id), W = Math.max(260, el.clientWidth), H = o.h || 200;
+  const m = {l: 40, r: 8, t: 10, b: o.rot ? 34 : 22};
+  const top = o.max || niceTop(Math.max(...items.map(i => i.value), o.ref || 0));
+  const step = niceStep(top), bw = (W - m.l - m.r) / items.length, gap = items.length > 30 ? 1 : 3;
+  const y = v => m.t + (1 - v / top) * (H - m.t - m.b);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || "")}">`;
+  for (let v = 0; v <= top + 1e-9; v += step) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end">${(o.yfmt || fmt)(v)}</text>`;
+  items.forEach((it, i) => {
+    const x = m.l + i * bw, h = Math.max(0, y(0) - y(it.value));
+    s += `<rect x="${x + gap / 2}" y="${y(0) - h}" width="${Math.max(1, bw - gap)}" height="${h}" rx="${bw > 12 ? 3 : 1}" fill="${it.color || "var(--s1)"}"/>`;
+    if (it.label && (!o.every || i % o.every === 0)) s += `<text x="${x + bw / 2}" y="${H - (o.rot ? 18 : 6)}" text-anchor="middle">${esc(it.label)}</text>`;
+    if (it.mark) s += `<line x1="${x + bw / 2}" x2="${x + bw / 2}" y1="${m.t}" y2="${y(0)}" stroke="var(--s2)" stroke-width="2" stroke-dasharray="3 3"/><text x="${x + bw / 2}" y="${m.t + 8}" text-anchor="middle" style="fill:var(--s2);font-weight:700">${esc(it.mark)}</text>`;
+    s += `<rect x="${x}" y="${m.t}" width="${bw}" height="${H - m.t - m.b}" fill="transparent" data-tip="${esc(it.tip || it.label + ": " + fmt(it.value))}"/>`;
+  });
+  if (o.ref) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(o.ref)}" y2="${y(o.ref)}" stroke="var(--ink)" stroke-opacity=".6" stroke-dasharray="4 4"/><text x="${W - m.r}" y="${y(o.ref) - 4}" text-anchor="end">${esc(o.refLabel || "")}</text>`;
+  el.innerHTML = s + "</svg>"; wire(el);
+}
+
+// horizontal bars with value labels
+function hbars(id, items, o = {}) {
+  const el = document.getElementById(id), W = Math.max(260, el.clientWidth), row = 26, lw = Math.min(170, W * .42), pad = 72;
+  const max = Math.max(...items.map(i => i.value));
+  let s = `<svg viewBox="0 0 ${W} ${row * items.length + 4}" role="img" aria-label="${esc(o.aria || "")}">`;
+  items.forEach((it, i) => {
+    const y = i * row + 4, w = Math.max(2, it.value / max * (W - lw - pad));
+    s += `<text x="${lw - 8}" y="${y + 14}" text-anchor="end" style="fill:var(--ink);font-size:12px">${esc(it.label)}</text>`;
+    s += `<rect x="${lw}" y="${y + 3}" width="${w}" height="15" rx="4" fill="${it.color || "var(--s1)"}"/>`;
+    s += `<text x="${lw + w + 6}" y="${y + 14}" style="fill:var(--ink);font-size:12px">${esc((o.fmt || fmt)(it.value))}</text>`;
+    s += `<rect x="0" y="${y}" width="${W}" height="${row}" fill="transparent" data-tip="${esc(it.tip || it.label)}"/>`;
+  });
+  el.innerHTML = s + "</svg>"; wire(el);
+}
+
+// step line for the survival curve
+function survival(id, curve) {
+  const el = document.getElementById(id), W = Math.max(260, el.clientWidth), H = 230, m = {l: 40, r: 10, t: 10, b: 24};
+  const maxX = Math.ceil(curve.at(-1).days / 365) * 365;
+  const x = d => m.l + d / maxX * (W - m.l - m.r), y = v => m.t + (1 - v) * (H - m.t - m.b);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Survival curve of ransomware groups">`;
+  for (let v = 0; v <= 1.0001; v += .25) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end">${Math.round(v * 100)}%</text>`;
+  for (let yr = 0; yr * 365 <= maxX; yr++) s += `<text x="${x(yr * 365)}" y="${H - 6}" text-anchor="${!yr ? "start" : (yr + 1) * 365 > maxX ? "end" : "middle"}">${yr ? yr + (yr === 1 ? " year" : " years") : "0"}</text>`;
+  let d = `M${x(0)} ${y(1)}`;
+  for (const p of curve) d += `H${x(p.days).toFixed(1)}V${y(p.surviving).toFixed(1)}`;
+  s += `<path d="${d}" fill="none" stroke="var(--s1)" stroke-width="2.2"/>`;
+  s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(.5)}" y2="${y(.5)}" stroke="var(--ink)" stroke-opacity=".5" stroke-dasharray="4 4"/>`;
+  const at = days => { let v = 1; for (const p of curve) if (p.days <= days) v = p.surviving; return v; };
+  for (let i = 0; i < 40; i++) {
+    const d0 = i / 40 * maxX, d1 = (i + 1) / 40 * maxX, mid = Math.round((d0 + d1) / 2);
+    s += `<rect x="${x(d0)}" y="${m.t}" width="${x(d1) - x(d0)}" height="${H - m.t - m.b}" fill="transparent" data-tip="After ${fmt(mid)} days: ${Math.round(at(mid) * 100)}% still posting"/>`;
+  }
+  el.innerHTML = s + "</svg>"; wire(el);
+}
+
+// stacked weekly bars around a takedown
+function takedown(el, t) {
+  const W = Math.max(240, el.clientWidth), H = 170, m = {l: 34, r: 6, t: 8, b: 22};
+  const wk = t.weekly, top = niceTop(Math.max(...wk.map(w => w.group + w.others))), step = niceStep(top);
+  const bw = (W - m.l - m.r) / wk.length, y = v => m.t + (1 - v / top) * (H - m.t - m.b);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Weekly posts around the ${esc(t.group)} takedown">`;
+  for (let v = 0; v <= top + 1e-9; v += step) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l - 5}" y="${y(v) + 4}" text-anchor="end">${fmt(v)}</text>`;
+  wk.forEach((w, i) => {
+    const x = m.l + i * bw + 1, hg = y(0) - y(w.group), ho = y(0) - y(w.others);
+    s += `<rect x="${x}" y="${y(0) - hg}" width="${bw - 2}" height="${hg}" fill="var(--s2)"/>`;
+    s += `<rect x="${x}" y="${y(0) - hg - ho}" width="${bw - 2}" height="${Math.max(0, ho - (hg ? 2 : 0))}" fill="var(--quiet)"/>`;
+    s += `<rect x="${x - 1}" y="${m.t}" width="${bw}" height="${H - m.t - m.b}" fill="transparent" data-tip="Week ${w.week >= 0 ? "+" : ""}${w.week + (w.week >= 0 ? 1 : 0)}: ${esc(t.group)} ${w.group}, others ${fmt(w.others)}"/>`;
+  });
+  const cx = m.l + 13 * bw;
+  s += `<line x1="${cx}" x2="${cx}" y1="${m.t}" y2="${y(0)}" stroke="var(--ink)" stroke-width="1.5"/>`;
+  s += `<text x="${m.l}" y="${H - 6}">−13 wk</text><text x="${cx}" y="${H - 6}" text-anchor="middle">seizure</text><text x="${W - m.r}" y="${H - 6}" text-anchor="end">+13 wk</text>`;
+  el.innerHTML = s + "</svg>"; wire(el);
+}
+
+function draw() {
+  const g = R.growth, months = g.monthly, MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const marks = {}; R.takedowns.forEach((t, i) => marks[t.date.slice(0, 7)] = (marks[t.date.slice(0, 7)] ? marks[t.date.slice(0, 7)] + "," : "") + (i + 1));
+  const tdName = Object.fromEntries(R.takedowns.map(t => [t.date.slice(0, 7), t.group]));
+  vbars("c-growth", months.map(r => ({label: r.month.endsWith("-01") ? r.month.slice(0, 4) : "", value: r.victims, mark: marks[r.month],
+    tip: `${MON[+r.month.slice(5) - 1]} ${r.month.slice(0, 4)}: ${fmt(r.victims)} victims${tdName[r.month] ? "<br>Takedown: " + esc(tdName[r.month]) : ""}`})), {h: 240, aria: "Victims posted per month"});
+
+  const conc = R.concentration;
+  const yl = c => c.partial_year ? c.year + "*" : String(c.year);
+  vbars("c-groups", conc.map(c => ({label: yl(c), value: c.groups, tip: `${c.year}${c.partial_year ? " (to " + R.data_end + ")" : ""}: ${c.groups} groups`})), {aria: "Groups posting per year"});
+  vbars("c-top5", conc.map(c => ({label: yl(c), value: c.top5_share_pct, tip: `${c.year}: top 5 posted ${c.top5_share_pct}%`})), {max: 100, yfmt: v => v + "%", aria: "Top 5 share per year"});
+  document.getElementById("t-top5").innerHTML = `<tr><th>Year</th><th>Top 5 groups (share of that year's victims)</th><th class="n">Still top 5 from the year before</th></tr>` +
+    conc.map(c => `<tr><td>${yl(c)}</td><td>${c.top5.map(t => `${esc(t.group)} ${t.share_pct}%`).join(" · ")}</td><td class="n">${c.top5_still_top5_from_last_year ?? "–"}</td></tr>`).join("");
+
+  survival("c-life", R.lifespans.curve);
+
+  const pc = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v) + "%";
+  const box = document.getElementById("c-take");
+  box.innerHTML = R.takedowns.map((t, i) => `<div class="card"><h3>${i + 1}. ${esc(t.group)} <span class="muted" style="font-weight:400">${t.date}</span></h3><p class="muted" style="margin:0 0 6px">${esc(t.group)}: ${t.group_before} posts in the 90 days before, ${t.group_after} after. Everyone: ${pc(t.total_change_pct)}.</p><div class="plot" id="td-${i}"></div></div>`).join("");
+  R.takedowns.forEach((t, i) => takedown(document.getElementById("td-" + i), t));
+  const verdict = ok => `<span class="pill${ok ? " yes" : ""}">${ok ? "Yes" : "No"}</span>`;
+  document.getElementById("t-take").innerHTML = `<tr><th>Takedown</th><th class="n">The group's posts, 90 days before → after</th><th class="n">All posts, change</th><th class="n">Same weeks a year earlier</th><th>Passes the rule</th><th>Without Clop</th></tr>` +
+    R.takedowns.map(t => `<tr><td>${esc(t.group)}</td><td class="n">${t.group_before} → ${t.group_after}</td><td class="n">${pc(t.total_change_pct)}</td><td class="n">${t.baseline_change_pct == null ? "–" : pc(t.baseline_change_pct)}</td><td>${verdict(t.reduced_ransomware)}</td><td>${verdict(t.without_clop.reduced_ransomware)}</td></tr>`).join("");
+
+  const T = R.targets;
+  const SHORT = {"Agriculture and Food Production": "Agriculture & food", "Retail & E-Commerce": "Retail", "Government & Defense": "Government", "Professional Services": "Professional services", "Financial Services": "Finance", "Energy & Utilities": "Energy & utilities"};
+  hbars("c-sector", T.sectors.slice(0, 10).map(s => ({label: SHORT[s.sector] || s.sector, value: s.share_pct, tip: `${s.sector}: ${fmt(s.victims)} victims`})), {fmt: v => v + "%", aria: "Victims by sector"});
+  hbars("c-country", T.countries.slice(0, 10).map(c => ({label: COUNTRY[c.country] || c.country, value: c.share_pct, tip: `${COUNTRY[c.country] || c.country}: ${fmt(c.victims)} victims`})), {fmt: v => v + "%", aria: "Victims by country"});
+
+  if (R.cves) {
+    const prod = c => { const v = (c.vendor || "").replace(/ Corporation$/, ""), p = c.product || ""; return p.toLowerCase().startsWith(v.toLowerCase()) ? p : [v, p].filter(Boolean).join(" "); };
+    const C = R.cves, cveLink = c => `<a href="https://nvd.nist.gov/vuln/detail/${esc(c.cve)}">${esc(c.cve)}</a>`;
+    hbars("c-vendor", C.vendor_groups.slice(0, 10).map(v => ({label: v.vendor, value: v.groups, tip: v.names.map(n => n.split("+").length > 1 ? "4 groups with one shared list" : n).join(", ")})), {fmt: v => v + (v === 1 ? " group" : " groups"), aria: "Vendors by groups exploiting them"});
+    // groups with identical lists count once, as in the vendor chart
+    const src = {}; (C.identical_lists || []).forEach(gs => gs.forEach(g => src[g] = gs.join("+")));
+    const sources = c => new Set(c.groups.map(g => src[g] || g)).size;
+    document.getElementById("t-cve").innerHTML = `<tr><th>CVE</th><th>Product</th><th class="n">Independent groups</th></tr>` +
+      C.top_by_groups.map(c => ({...c, n: sources(c)})).filter(c => c.n >= 2).sort((a, b) => b.n - a.n || b.victims - a.victims).slice(0, 10)
+        .map(c => `<tr><td>${cveLink(c)}</td><td>${esc(prod(c))}</td><td class="n">${c.n}</td></tr>`).join("");
+    document.getElementById("t-cve-planned").innerHTML = `<tr><th>#</th><th>CVE</th><th>Product</th><th class="n">CVSS</th><th class="n">Groups</th><th class="n">Victims posted by those groups</th></tr>` +
+      C.top.slice(0, 15).map((c, i) => `<tr><td>${i + 1}</td><td>${cveLink(c)}</td><td>${esc(prod(c))}</td><td class="n">${c.cvss ?? "–"}</td><td class="n">${c.group_count}</td><td class="n">${fmt(c.victims)}</td></tr>`).join("");
+  }
+
+  if (R.infostealers) {
+    const I = R.infostealers;
+    vbars("c-info", I.by_year.map(y => ({label: String(y.year), value: y.employee_credentials_pct, tip: `${y.year}: ${y.employee_credentials_pct}% of ${fmt(y.victims)} victims`})), {max: niceTop(Math.max(...I.by_year.map(y => y.employee_credentials_pct))), yfmt: v => v + "%", aria: "Share of victims with stolen employee credentials"});
+    const undated = I.employee_victims - I.latest_infection_before_post - I.latest_infection_after_post;
+    document.getElementById("t-infogap").innerHTML = `<tr><th>Victims with stolen employee logins, 2022 on</th><th class="n">${fmt(I.employee_victims)}</th></tr>
+      <tr><td>Latest infection after the leak post</td><td class="n">${fmt(I.latest_infection_after_post)}</td></tr>
+      <tr><td>Latest infection before the leak post</td><td class="n">${fmt(I.latest_infection_before_post)}</td></tr>
+      <tr><td style="padding-left:22px">of those, within 6 months before</td><td class="n">${I.within_6_months_pct}%</td></tr>
+      <tr><td style="padding-left:22px">within 1 year before</td><td class="n">${I.within_1_year_pct}%</td></tr>
+      <tr><td style="padding-left:22px">median gap</td><td class="n">${fmt(I.gap_days_median)} days</td></tr>
+      <tr><td>No infection date</td><td class="n">${fmt(undated)}</td></tr>`;
+  }
+
+  const D = R.delay;
+  vbars("c-delay", D.histogram.map(h => ({label: h.days, value: h.n, tip: `${h.days} days: ${fmt(h.n)} victims`})), {aria: "Days from attack to post"});
+  hbars("c-delaygroup", D.by_group.slice(0, 8).map(g => ({label: g.group, value: g.median, tip: `${g.group}: median ${g.median} days (${fmt(g.n)} posts)`})), {fmt: v => fmt(v) + " d", aria: "Median days by group"});
+
+  const Wk = R.weekday;
+  vbars("c-week", Wk.days.map(d => ({label: d.day.slice(0, 3), value: d.share_pct, tip: `${d.day}: ${d.share_pct}% (${fmt(d.n)})`})), {max: niceTop(Math.max(...Wk.days.map(d => d.share_pct))), ref: 100 / 7, refLabel: "even split", yfmt: v => v + "%", aria: "Attacks by day of week"});
+  document.getElementById("t-hol").innerHTML = `<tr><th>Winter</th><th class="n">20 Dec–3 Jan</th><th class="n">Rest of year</th><th class="n">Ratio</th></tr>` +
+    R.holidays.map(h => `<tr><td>${h.winter}</td><td class="n">${h.holiday_per_day}</td><td class="n">${h.rest_per_day}</td><td class="n">${h.ratio}</td></tr>`).join("");
+
+  for (const [id, html] of Object.entries(TEXT)) { const e = document.getElementById(id); if (e) e.innerHTML = html; }
+}
+const COUNTRY = {US: "United States", DE: "Germany", CA: "Canada", GB: "United Kingdom", IT: "Italy", FR: "France", BR: "Brazil", IN: "India", ES: "Spain", AU: "Australia", JP: "Japan", MX: "Mexico", NL: "Netherlands", CH: "Switzerland", BE: "Belgium", AT: "Austria", TW: "Taiwan", TH: "Thailand", ZA: "South Africa", AR: "Argentina", CO: "Colombia", SE: "Sweden", IL: "Israel", TR: "Turkey", KR: "South Korea", CN: "China", SG: "Singapore", MY: "Malaysia", ID: "Indonesia", PE: "Peru", CL: "Chile", PL: "Poland", PT: "Portugal"};
+let rw; addEventListener("resize", () => { clearTimeout(rw); rw = setTimeout(draw, 150); });
+draw();
+</script>
+</body>
+</html>
